@@ -21,11 +21,6 @@ jobs:
           # react-router 8 requires node >=22.22.0
           node-version: 22
           cache: 'npm'
-      - name: Install Chrome for prerendering
-        # Third-party action pinned to a commit SHA (v1 tag = c785b87, 2025-11-14):
-        # a mutable tag lets the publisher (or anyone who compromises the repo)
-        # change what runs in this workflow after review.
-        uses: browser-actions/setup-chrome@c785b87e244131f27c9f19c1a33e2ead956ab7ce # v1
       - name: Install dependencies
         # npm ci installs exactly the audited tree in package-lock.json.
         # npm install re-resolves semver ranges, so a dependency published
@@ -33,8 +28,6 @@ jobs:
         run: npm ci
       - name: Build with prerendering
         run: npm run build
-        env:
-          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome-stable
       - name: Create 404.html for SPA routing
         run: cp dist/index.html dist/404.html
       - name: Upload Artifacts
